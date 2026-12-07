@@ -6,45 +6,49 @@ import java.util.List;
 import net.blay09.mods.waystones.util.WaystoneEntry;
 
 public class Folder {
-	
-	private String name;
-	
-	private int id;
-	
-	private List<WaystoneEntry> entries;
-	
-	public Folder (String name, int id) {
-		this.name = name;
-		this.id = id;
-		entries = new ArrayList<>();
-	}
 
-	public String getName() {
-		return name;
-	}
+    private String name;
+    private int id;
+    private List<WaystoneEntry> entries;
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    public Folder() {
+        this.entries = new ArrayList<>();
+    }
 
-	public int getId() {
-		return id;
-	}
+    public Folder(String name, int id) {
+        this.name = name;
+        this.id = id;
+        this.entries = new ArrayList<>();
+    }
 
-	public void setId(int id) {
-		this.id = id;
-	}
+    public String getName() {
+        return name;
+    }
 
-	public List<WaystoneEntry> getEntries() {
-		return entries;
-	}
-	
-	public boolean addEntry(WaystoneEntry entry) {
-		return entries.add(entry);
-	}
-	
-	public boolean removeEntry(WaystoneEntry entry) {
-		return entries.remove(entry);
-	}
-	
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public List<WaystoneEntry> getEntries() {
+        if (entries == null) {
+            entries = new ArrayList<>();
+        }
+        return entries;
+    }
+
+    public boolean addEntry(WaystoneEntry entry) {
+        return getEntries().add(entry);
+    }
+
+    public boolean removeEntry(WaystoneEntry entry) {
+        return getEntries().remove(entry);
+    }
 }
